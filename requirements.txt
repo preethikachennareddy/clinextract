@@ -1,0 +1,15 @@
+# Core runtime (API, worker, pipeline A, Streamlit demo)
+pydantic>=2.6,<3
+pydantic-settings>=2.2
+fhir.resources>=8.0,<9
+rapidfuzz>=3.6
+google-genai>=1.0
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg2-binary>=2.9
+celery>=5.3
+redis>=5.0
+streamlit>=1.35
+pandas>=2.0

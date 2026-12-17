@@ -1,0 +1,1901 @@
+{
+  "extractor": "rules",
+  "n_notes": 12,
+  "metrics": {
+    "entity": {
+      "allergy": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "condition": {
+        "tp": 26,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.963,
+        "recall": 1.0,
+        "f1": 0.9811
+      },
+      "medication": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "vital": {
+        "tp": 59,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "fields": {
+      "allergy.reaction": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "condition.active_or_history": {
+        "tp": 25,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.9259,
+        "recall": 0.9615,
+        "f1": 0.9434
+      },
+      "medication.dose": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "medication.frequency": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "medication.route": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "medication.status": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "medication.unit": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "vital.unit": {
+        "tp": 59,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "vital.value": {
+        "tp": 59,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "no_known_allergies": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "micro_entity": {
+      "tp": 125,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9921,
+      "recall": 1.0,
+      "f1": 0.996
+    }
+  },
+  "hallucinations": {
+    "total_ungrounded_items": 0,
+    "per_note": 0.0
+  },
+  "reliability": {
+    "extraction_failures": 0,
+    "json_repaired": 0,
+    "retried": 0,
+    "fhir_invalid_bundles": 0
+  },
+  "latency_ms": {
+    "p50": 1.14,
+    "p95": 1.35,
+    "mean": 1.09
+  },
+  "cost": {
+    "usd_per_note": 0.0,
+    "usd_per_1k_notes": 0.0
+  },
+  "predictions": [
+    {
+      "id": "syn-001",
+      "text": "CHIEF COMPLAINT: Follow-up of hypertension.\nHISTORY OF PRESENT ILLNESS: 62-year-old male with HTN and hyperlipidemia. He was on lisinopril 20 mg PO daily, switched to losartan 50 mg PO daily because of a dry cough. Continues atorvastatin 40 mg PO QHS. Denies chest pain or shortness of breath.\nALLERGIES: NKDA.\nVITAL SIGNS: BP 148/92, HR 76, RR 14, Temp 98.2 F, SpO2 98% on room air.",
+      "gold": {
+        "medications": [
+          {
+            "name": "lisinopril",
+            "dose": 20.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "past"
+          },
+          {
+            "name": "losartan",
+            "dose": 50.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "atorvastatin",
+            "dose": 40.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QHS",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "hypertension",
+            "active_or_history": "active"
+          },
+          {
+            "name": "hyperlipidemia",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 148.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 92.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 76.0,
+            "unit": "/min"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 14.0,
+            "unit": "/min"
+          },
+          {
+            "type": "temperature",
+            "value": 98.2,
+            "unit": "degF"
+          },
+          {
+            "type": "oxygen_saturation",
+            "value": 98.0,
+            "unit": "%"
+          }
+        ],
+        "no_known_allergies": true
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "lisinopril",
+            "dose": 20.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "past"
+          },
+          {
+            "name": "losartan",
+            "dose": 50.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "atorvastatin",
+            "dose": 40.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QHS",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "hypertension",
+            "active_or_history": "active"
+          },
+          {
+            "name": "hyperlipidemia",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 148.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 92.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 76.0,
+            "unit": "/min"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 14.0,
+            "unit": "/min"
+          },
+          {
+            "type": "temperature",
+            "value": 98.2,
+            "unit": "degF"
+          },
+          {
+            "type": "oxygen_saturation",
+            "value": 98.0,
+            "unit": "%"
+          }
+        ],
+        "no_known_allergies": true
+      },
+      "ungrounded": [],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    },
+    {
+      "id": "syn-002",
+      "text": "SUBJECTIVE: 55-year-old female with type 2 diabetes mellitus here for routine visit. Takes metformin 1000 mg BID and glipizide 5 mg PO QD. Denies polyuria. No history of hypertension.\nALLERGIES: Penicillin (rash); sulfa (hives).\nOBJECTIVE: Weight 88 kg, height 165 cm, BMI 32.3. BP 128/78, pulse 82.",
+      "gold": {
+        "medications": [
+          {
+            "name": "metformin",
+            "dose": 1000.0,
+            "unit": "mg",
+            "route": null,
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "glipizide",
+            "dose": 5.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "type 2 diabetes mellitus",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "penicillin",
+            "reaction": "rash"
+          },
+          {
+            "substance": "sulfa",
+            "reaction": "hives"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "weight",
+            "value": 88.0,
+            "unit": "kg"
+          },
+          {
+            "type": "height",
+            "value": 165.0,
+            "unit": "cm"
+          },
+          {
+            "type": "bmi",
+            "value": 32.3,
+            "unit": "kg/m2"
+          },
+          {
+            "type": "systolic_bp",
+            "value": 128.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 78.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 82.0,
+            "unit": "/min"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "metformin",
+            "dose": 1000.0,
+            "unit": "mg",
+            "route": null,
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "glipizide",
+            "dose": 5.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "type 2 diabetes mellitus",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "penicillin",
+            "reaction": "rash"
+          },
+          {
+            "substance": "sulfa",
+            "reaction": "hives"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 128.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 78.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 82.0,
+            "unit": "/min"
+          },
+          {
+            "type": "weight",
+            "value": 88.0,
+            "unit": "kg"
+          },
+          {
+            "type": "height",
+            "value": 165.0,
+            "unit": "cm"
+          },
+          {
+            "type": "bmi",
+            "value": 32.3,
+            "unit": "kg/m2"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "ungrounded": [
+        {
+          "entity": "vital",
+          "index": 5,
+          "field": "unit",
+          "value": "kg/m2",
+          "grounded": false,
+          "score": 0.0,
+          "evidence": null
+        }
+      ],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    },
+    {
+      "id": "syn-003",
+      "text": "HPI: 71-year-old with COPD and atrial fibrillation presents with worsening dyspnea. He is on apixaban 5 mg PO BID and albuterol inhaler 2 puffs INH Q4H PRN. Previously on warfarin, stopped due to labile INR. Prior pneumonia in 2019. Denies fever.\nALLERGIES: Allergic to codeine causing nausea.\nVITALS: T 99.1 F, HR 104, BP 136/84, RR 22, O2 sat 91% on RA.",
+      "gold": {
+        "medications": [
+          {
+            "name": "apixaban",
+            "dose": 5.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "albuterol",
+            "dose": 2.0,
+            "unit": "puffs",
+            "route": "INH",
+            "frequency": "Q4H",
+            "status": "current"
+          },
+          {
+            "name": "warfarin",
+            "dose": null,
+            "unit": null,
+            "route": null,
+            "frequency": null,
+            "status": "past"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "chronic obstructive pulmonary disease",
+            "active_or_history": "active"
+          },
+          {
+            "name": "atrial fibrillation",
+            "active_or_history": "active"
+          },
+          {
+            "name": "shortness of breath",
+            "active_or_history": "active"
+          },
+          {
+            "name": "pneumonia",
+            "active_or_history": "history"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "codeine",
+            "reaction": "nausea"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "temperature",
+            "value": 99.1,
+            "unit": "degF"
+          },
+          {
+            "type": "heart_rate",
+            "value": 104.0,
+            "unit": "/min"
+          },
+          {
+            "type": "systolic_bp",
+            "value": 136.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 84.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 22.0,
+            "unit": "/min"
+          },
+          {
+            "type": "oxygen_saturation",
+            "value": 91.0,
+            "unit": "%"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "apixaban",
+            "dose": 5.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "albuterol",
+            "dose": 2.0,
+            "unit": "puffs",
+            "route": "INH",
+            "frequency": "Q4H",
+            "status": "current"
+          },
+          {
+            "name": "warfarin",
+            "dose": null,
+            "unit": null,
+            "route": null,
+            "frequency": null,
+            "status": "past"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "atrial fibrillation",
+            "active_or_history": "active"
+          },
+          {
+            "name": "shortness of breath",
+            "active_or_history": "active"
+          },
+          {
+            "name": "chronic obstructive pulmonary disease",
+            "active_or_history": "active"
+          },
+          {
+            "name": "pneumonia",
+            "active_or_history": "history"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "codeine",
+            "reaction": "nausea"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 136.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 84.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 104.0,
+            "unit": "/min"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 22.0,
+            "unit": "/min"
+          },
+          {
+            "type": "temperature",
+            "value": 99.1,
+            "unit": "degF"
+          },
+          {
+            "type": "oxygen_saturation",
+            "value": 91.0,
+            "unit": "%"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "ungrounded": [],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    },
+    {
+      "id": "syn-004",
+      "text": "ASSESSMENT: Patient denies diabetes and denies chest pain. Has GERD managed with omeprazole 20 mg PO daily. Hypothyroidism on levothyroxine 75 mcg PO QAM.\nAllergies: No known drug allergies.\nVitals: BP 118/74, HR 68, temperature 36.8 C, weight 70 kg.",
+      "gold": {
+        "medications": [
+          {
+            "name": "omeprazole",
+            "dose": 20.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "levothyroxine",
+            "dose": 75.0,
+            "unit": "mcg",
+            "route": "PO",
+            "frequency": "QAM",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "gastroesophageal reflux disease",
+            "active_or_history": "active"
+          },
+          {
+            "name": "hypothyroidism",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 118.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 74.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 68.0,
+            "unit": "/min"
+          },
+          {
+            "type": "temperature",
+            "value": 36.8,
+            "unit": "Cel"
+          },
+          {
+            "type": "weight",
+            "value": 70.0,
+            "unit": "kg"
+          }
+        ],
+        "no_known_allergies": true
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "omeprazole",
+            "dose": 20.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "levothyroxine",
+            "dose": 75.0,
+            "unit": "mcg",
+            "route": "PO",
+            "frequency": "QAM",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "gastroesophageal reflux disease",
+            "active_or_history": "active"
+          },
+          {
+            "name": "hypothyroidism",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 118.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 74.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 68.0,
+            "unit": "/min"
+          },
+          {
+            "type": "temperature",
+            "value": 36.8,
+            "unit": "Cel"
+          },
+          {
+            "type": "weight",
+            "value": 70.0,
+            "unit": "kg"
+          }
+        ],
+        "no_known_allergies": true
+      },
+      "ungrounded": [],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    },
+    {
+      "id": "syn-005",
+      "text": "HISTORY: 68-year-old woman with chronic kidney disease and congestive heart failure. Furosemide 40 mg PO BID. Metoprolol succinate 50 mg PO daily. Spironolactone was discontinued last month for hyperkalemia.\nALLERGIES: lisinopril - angioedema\nPHYSICAL EXAM: Blood pressure 142/88. Heart rate 64. Respiratory rate 18. Weight 176 lbs.",
+      "gold": {
+        "medications": [
+          {
+            "name": "furosemide",
+            "dose": 40.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "metoprolol succinate",
+            "dose": 50.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "spironolactone",
+            "dose": null,
+            "unit": null,
+            "route": null,
+            "frequency": null,
+            "status": "past"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "chronic kidney disease",
+            "active_or_history": "active"
+          },
+          {
+            "name": "congestive heart failure",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "lisinopril",
+            "reaction": "angioedema"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 142.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 88.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 64.0,
+            "unit": "/min"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 18.0,
+            "unit": "/min"
+          },
+          {
+            "type": "weight",
+            "value": 176.0,
+            "unit": "lb"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "furosemide",
+            "dose": 40.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "metoprolol succinate",
+            "dose": 50.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "spironolactone",
+            "dose": null,
+            "unit": null,
+            "route": null,
+            "frequency": null,
+            "status": "past"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "congestive heart failure",
+            "active_or_history": "active"
+          },
+          {
+            "name": "chronic kidney disease",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "lisinopril",
+            "reaction": "angioedema"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 142.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 88.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 64.0,
+            "unit": "/min"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 18.0,
+            "unit": "/min"
+          },
+          {
+            "type": "weight",
+            "value": 176.0,
+            "unit": "lb"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "ungrounded": [],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    },
+    {
+      "id": "syn-006",
+      "text": "HPI: 34-year-old with depression and anxiety. Was on fluoxetine 20 mg daily, changed to sertraline 50 mg PO QD. Takes trazodone 50 mg QHS PRN for sleep. Denies suicidal ideation. Negative for migraine.\nALLERGIES: NKA.\nVITALS: BP 122/80, P 72.",
+      "gold": {
+        "medications": [
+          {
+            "name": "fluoxetine",
+            "dose": 20.0,
+            "unit": "mg",
+            "route": null,
+            "frequency": "QD",
+            "status": "past"
+          },
+          {
+            "name": "sertraline",
+            "dose": 50.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "trazodone",
+            "dose": 50.0,
+            "unit": "mg",
+            "route": null,
+            "frequency": "QHS",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "depression",
+            "active_or_history": "active"
+          },
+          {
+            "name": "anxiety",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 122.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 80.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 72.0,
+            "unit": "/min"
+          }
+        ],
+        "no_known_allergies": true
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "fluoxetine",
+            "dose": 20.0,
+            "unit": "mg",
+            "route": null,
+            "frequency": "QD",
+            "status": "past"
+          },
+          {
+            "name": "sertraline",
+            "dose": 50.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "trazodone",
+            "dose": 50.0,
+            "unit": "mg",
+            "route": null,
+            "frequency": "QHS",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "depression",
+            "active_or_history": "active"
+          },
+          {
+            "name": "anxiety",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 122.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 80.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 72.0,
+            "unit": "/min"
+          }
+        ],
+        "no_known_allergies": true
+      },
+      "ungrounded": [],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    },
+    {
+      "id": "syn-007",
+      "text": "CHIEF COMPLAINT: Low back pain.\nHPI: 45-year-old male with osteoarthritis. Takes ibuprofen 600 mg PO TID PRN and cyclobenzaprine 10 mg PO QHS. History of stroke ruled out. Remote history of gout.\nALLERGIES: Aspirin (GI upset).\nVITALS: BP 130/85, HR 80, RR 16, SpO2 99%.",
+      "gold": {
+        "medications": [
+          {
+            "name": "ibuprofen",
+            "dose": 600.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "TID",
+            "status": "current"
+          },
+          {
+            "name": "cyclobenzaprine",
+            "dose": 10.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QHS",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "back pain",
+            "active_or_history": "active"
+          },
+          {
+            "name": "osteoarthritis",
+            "active_or_history": "active"
+          },
+          {
+            "name": "gout",
+            "active_or_history": "history"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "aspirin",
+            "reaction": "gi upset"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 130.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 85.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 80.0,
+            "unit": "/min"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 16.0,
+            "unit": "/min"
+          },
+          {
+            "type": "oxygen_saturation",
+            "value": 99.0,
+            "unit": "%"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "ibuprofen",
+            "dose": 600.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "TID",
+            "status": "current"
+          },
+          {
+            "name": "cyclobenzaprine",
+            "dose": 10.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QHS",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "back pain",
+            "active_or_history": "active"
+          },
+          {
+            "name": "osteoarthritis",
+            "active_or_history": "active"
+          },
+          {
+            "name": "gout",
+            "active_or_history": "history"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "aspirin",
+            "reaction": "gi upset"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 130.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 85.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 80.0,
+            "unit": "/min"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 16.0,
+            "unit": "/min"
+          },
+          {
+            "type": "oxygen_saturation",
+            "value": 99.0,
+            "unit": "%"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "ungrounded": [],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    },
+    {
+      "id": "syn-008",
+      "text": "The patient has asthma and obstructive sleep apnea. She uses fluticasone 2 puffs INH BID and montelukast 10 mg PO nightly. Previously took prednisone, which was stopped in January. No evidence of pneumonia.\nAllergies: NKDA\nVital signs: temp 37.2 C, pulse 90, BP 110/70, respirations 20, oxygen saturation 95%.",
+      "gold": {
+        "medications": [
+          {
+            "name": "fluticasone",
+            "dose": 2.0,
+            "unit": "puffs",
+            "route": "INH",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "montelukast",
+            "dose": 10.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QHS",
+            "status": "current"
+          },
+          {
+            "name": "prednisone",
+            "dose": null,
+            "unit": null,
+            "route": null,
+            "frequency": null,
+            "status": "past"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "asthma",
+            "active_or_history": "active"
+          },
+          {
+            "name": "sleep apnea",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [],
+        "vitals": [
+          {
+            "type": "temperature",
+            "value": 37.2,
+            "unit": "Cel"
+          },
+          {
+            "type": "heart_rate",
+            "value": 90.0,
+            "unit": "/min"
+          },
+          {
+            "type": "systolic_bp",
+            "value": 110.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 70.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 20.0,
+            "unit": "/min"
+          },
+          {
+            "type": "oxygen_saturation",
+            "value": 95.0,
+            "unit": "%"
+          }
+        ],
+        "no_known_allergies": true
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "fluticasone",
+            "dose": 2.0,
+            "unit": "puffs",
+            "route": "INH",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "montelukast",
+            "dose": 10.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QHS",
+            "status": "current"
+          },
+          {
+            "name": "prednisone",
+            "dose": null,
+            "unit": null,
+            "route": null,
+            "frequency": null,
+            "status": "past"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "sleep apnea",
+            "active_or_history": "active"
+          },
+          {
+            "name": "asthma",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 110.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 70.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 90.0,
+            "unit": "/min"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 20.0,
+            "unit": "/min"
+          },
+          {
+            "type": "temperature",
+            "value": 37.2,
+            "unit": "Cel"
+          },
+          {
+            "type": "oxygen_saturation",
+            "value": 95.0,
+            "unit": "%"
+          }
+        ],
+        "no_known_allergies": true
+      },
+      "ungrounded": [],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    },
+    {
+      "id": "syn-009",
+      "text": "PAST MEDICAL HISTORY: Coronary artery disease, s/p myocardial infarction 2012, hypertension.\nMEDICATIONS: Aspirin 81 mg PO daily, clopidogrel 75 mg PO daily, metoprolol tartrate 25 mg PO BID, nitroglycerin 0.4 mg SL PRN chest pain.\nALLERGIES: Iodine contrast (hives).\nVITALS: BP 156/94, HR 58, Temp 97.9 F.",
+      "gold": {
+        "medications": [
+          {
+            "name": "aspirin",
+            "dose": 81.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "clopidogrel",
+            "dose": 75.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "metoprolol tartrate",
+            "dose": 25.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "nitroglycerin",
+            "dose": 0.4,
+            "unit": "mg",
+            "route": "SL",
+            "frequency": "PRN",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "coronary artery disease",
+            "active_or_history": "active"
+          },
+          {
+            "name": "myocardial infarction",
+            "active_or_history": "history"
+          },
+          {
+            "name": "hypertension",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "iodine contrast",
+            "reaction": "hives"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 156.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 94.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 58.0,
+            "unit": "/min"
+          },
+          {
+            "type": "temperature",
+            "value": 97.9,
+            "unit": "degF"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "aspirin",
+            "dose": 81.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "clopidogrel",
+            "dose": 75.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "metoprolol tartrate",
+            "dose": 25.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "nitroglycerin",
+            "dose": 0.4,
+            "unit": "mg",
+            "route": "SL",
+            "frequency": "PRN",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "coronary artery disease",
+            "active_or_history": "active"
+          },
+          {
+            "name": "myocardial infarction",
+            "active_or_history": "history"
+          },
+          {
+            "name": "hypertension",
+            "active_or_history": "history"
+          },
+          {
+            "name": "chest pain",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "iodine contrast",
+            "reaction": "hives"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 156.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 94.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 58.0,
+            "unit": "/min"
+          },
+          {
+            "type": "temperature",
+            "value": 97.9,
+            "unit": "degF"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "ungrounded": [],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    },
+    {
+      "id": "syn-010",
+      "text": "HPI: 29-year-old female with urinary tract infection. Started nitrofurantoin 100 mg PO BID. Denies fever or abdominal pain. No known allergies.\nVITALS: T 98.9 F, HR 86, BP 116/72.",
+      "gold": {
+        "medications": [
+          {
+            "name": "nitrofurantoin",
+            "dose": 100.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "urinary tract infection",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [],
+        "vitals": [
+          {
+            "type": "temperature",
+            "value": 98.9,
+            "unit": "degF"
+          },
+          {
+            "type": "heart_rate",
+            "value": 86.0,
+            "unit": "/min"
+          },
+          {
+            "type": "systolic_bp",
+            "value": 116.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 72.0,
+            "unit": "mmHg"
+          }
+        ],
+        "no_known_allergies": true
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "nitrofurantoin",
+            "dose": 100.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "urinary tract infection",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 116.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 72.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 86.0,
+            "unit": "/min"
+          },
+          {
+            "type": "temperature",
+            "value": 98.9,
+            "unit": "degF"
+          }
+        ],
+        "no_known_allergies": true
+      },
+      "ungrounded": [],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    },
+    {
+      "id": "syn-011",
+      "text": "ASSESSMENT/PLAN: 82-year-old with dementia and osteoporosis. Donepezil 10 mg PO QHS. Vitamin D 1000 units PO daily. Alendronate was held. Denies falls.\nALLERGIES: morphine - confusion\nVITALS: BP 104/62, HR 70, weight 52 kg.",
+      "gold": {
+        "medications": [
+          {
+            "name": "donepezil",
+            "dose": 10.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QHS",
+            "status": "current"
+          },
+          {
+            "name": "vitamin d",
+            "dose": 1000.0,
+            "unit": "units",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "alendronate",
+            "dose": null,
+            "unit": null,
+            "route": null,
+            "frequency": null,
+            "status": "past"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "dementia",
+            "active_or_history": "active"
+          },
+          {
+            "name": "osteoporosis",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "morphine",
+            "reaction": "confusion"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 104.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 62.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 70.0,
+            "unit": "/min"
+          },
+          {
+            "type": "weight",
+            "value": 52.0,
+            "unit": "kg"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "donepezil",
+            "dose": 10.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "QHS",
+            "status": "current"
+          },
+          {
+            "name": "vitamin d",
+            "dose": 1000.0,
+            "unit": "units",
+            "route": "PO",
+            "frequency": "QD",
+            "status": "current"
+          },
+          {
+            "name": "alendronate",
+            "dose": null,
+            "unit": null,
+            "route": null,
+            "frequency": null,
+            "status": "past"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "osteoporosis",
+            "active_or_history": "active"
+          },
+          {
+            "name": "dementia",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "morphine",
+            "reaction": "confusion"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 104.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 62.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 70.0,
+            "unit": "/min"
+          },
+          {
+            "type": "weight",
+            "value": 52.0,
+            "unit": "kg"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "ungrounded": [],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    },
+    {
+      "id": "syn-012",
+      "text": "HPI: 40-year-old with migraine headaches and seizure disorder. Currently taking levetiracetam 500 mg PO BID and topiramate 25 mg PO BID. She was previously on phenytoin. No history of stroke.\nAllergies: Carbamazepine (rash)\nVITALS: BP 124/76, HR 74, RR 12, SpO2 100%.",
+      "gold": {
+        "medications": [
+          {
+            "name": "levetiracetam",
+            "dose": 500.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "topiramate",
+            "dose": 25.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "phenytoin",
+            "dose": null,
+            "unit": null,
+            "route": null,
+            "frequency": null,
+            "status": "past"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "migraine",
+            "active_or_history": "active"
+          },
+          {
+            "name": "seizure disorder",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "carbamazepine",
+            "reaction": "rash"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 124.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 76.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 74.0,
+            "unit": "/min"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 12.0,
+            "unit": "/min"
+          },
+          {
+            "type": "oxygen_saturation",
+            "value": 100.0,
+            "unit": "%"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "pred": {
+        "medications": [
+          {
+            "name": "levetiracetam",
+            "dose": 500.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "topiramate",
+            "dose": 25.0,
+            "unit": "mg",
+            "route": "PO",
+            "frequency": "BID",
+            "status": "current"
+          },
+          {
+            "name": "phenytoin",
+            "dose": null,
+            "unit": null,
+            "route": null,
+            "frequency": null,
+            "status": "past"
+          }
+        ],
+        "conditions": [
+          {
+            "name": "migraine",
+            "active_or_history": "active"
+          },
+          {
+            "name": "seizure disorder",
+            "active_or_history": "active"
+          }
+        ],
+        "allergies": [
+          {
+            "substance": "carbamazepine",
+            "reaction": "rash"
+          }
+        ],
+        "vitals": [
+          {
+            "type": "systolic_bp",
+            "value": 124.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "diastolic_bp",
+            "value": 76.0,
+            "unit": "mmHg"
+          },
+          {
+            "type": "heart_rate",
+            "value": 74.0,
+            "unit": "/min"
+          },
+          {
+            "type": "respiratory_rate",
+            "value": 12.0,
+            "unit": "/min"
+          },
+          {
+            "type": "oxygen_saturation",
+            "value": 100.0,
+            "unit": "%"
+          }
+        ],
+        "no_known_allergies": false
+      },
+      "ungrounded": [],
+      "repaired_json": false,
+      "attempts": 1,
+      "failed": false,
+      "raw_outputs": []
+    }
+  ]
+}

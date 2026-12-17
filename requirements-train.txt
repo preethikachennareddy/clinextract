@@ -1,0 +1,7 @@
+# Pipeline B: fine-tuning + local inference (GPU recommended)
+-r requirements.txt
+torch>=2.2
+transformers>=4.44
+peft>=0.12
+accelerate>=0.33
+datasets>=2.20
